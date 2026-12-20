@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, Eye, Users } from 'lucide-react'
+import { ArrowRight, BookOpen, BriefcaseBusiness, ExternalLink, Eye, Handshake, MapPin, Trophy, Users } from 'lucide-react'
 import usePageTitle from '@/hooks/usePageTitle.js'
 import { useT } from '@/i18n/LanguageProvider.jsx'
+
+// TEACH: Training and Educational Centre for Hearing Impaired.
+const TEACH_MAPS = 'https://www.google.com/maps/search/?api=1&query=TEACH+Training+and+Educational+Centre+for+Hearing+Impaired'
 
 const PRINCIPLES = [
   { key: 'access', icon: Eye },
@@ -54,6 +57,50 @@ export default function Mission() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="mission-impact" className="overflow-hidden rounded-3xl bg-ink p-6 text-white sm:p-10">
+        <p className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-[0.14em] text-gold-500">
+          <Trophy className="h-4 w-4" aria-hidden="true" />
+          {t('mission.impact.eyebrow')}
+        </p>
+        <h2 id="mission-impact" className="mt-3 max-w-3xl text-3xl font-extrabold leading-tight sm:text-4xl">{t('mission.impact.heading')}</h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-[auto_1fr] md:items-center">
+          <p className="text-7xl font-extrabold leading-none text-gold-500 sm:text-8xl" aria-hidden="true">2</p>
+          <div>
+            <h3 className="flex items-center gap-2 text-2xl font-extrabold">
+              <BriefcaseBusiness className="h-6 w-6 shrink-0 text-gold-500" aria-hidden="true" />
+              {t('mission.impact.placed.heading')}
+            </h3>
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-white/85">{t('mission.impact.placed.text')}</p>
+          </div>
+        </div>
+        <p className="mt-8 max-w-3xl border-t border-white/20 pt-6 text-lg font-bold leading-relaxed">{t('mission.impact.close')}</p>
+      </section>
+
+      <section aria-labelledby="mission-partners" className="space-y-6">
+        <div className="max-w-3xl space-y-3">
+          <p className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-[0.14em] text-gold-600">
+            <Handshake className="h-4 w-4" aria-hidden="true" />
+            {t('mission.partners.eyebrow')}
+          </p>
+          <h2 id="mission-partners" className="text-3xl font-extrabold text-ink">{t('mission.partners.heading')}</h2>
+          <p className="text-lg leading-relaxed text-muted">{t('mission.partners.lead')}</p>
+        </div>
+        <article className="card flex flex-col gap-4 border-2 border-gold-500 p-6 sm:flex-row sm:items-start sm:p-8">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gold-100 text-xl font-extrabold text-ink" aria-hidden="true">T</span>
+          <div className="space-y-3">
+            <h3 className="text-2xl font-extrabold text-ink">{t('mission.partners.teach.name')}</h3>
+            <p className="text-sm font-bold uppercase tracking-[0.1em] text-gold-700">{t('mission.partners.teach.full')}</p>
+            <p className="max-w-2xl text-lg leading-relaxed text-muted">{t('mission.partners.teach.text')}</p>
+            <a href={TEACH_MAPS} target="_blank" rel="noopener noreferrer" className="tap-target gap-2 font-extrabold text-ink underline decoration-2 underline-offset-4">
+              <MapPin className="h-5 w-5 shrink-0 text-gold-600" aria-hidden="true" />
+              {t('mission.partners.teach.map')}
+              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="sr-only">{t('careers.newTab')}</span>
+            </a>
+          </div>
+        </article>
       </section>
 
       <section aria-labelledby="mission-timeline" className="space-y-6">
