@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, BatteryCharging, BookOpen, BriefcaseBusiness, CheckCircle2, ExternalLink, Factory, Sparkles, Star, Sun, Warehouse } from 'lucide-react'
+import PartnerCTA from '@/components/PartnerCTA.jsx'
 import usePageTitle from '@/hooks/usePageTitle.js'
 import { useT } from '@/i18n/LanguageProvider.jsx'
 
@@ -142,6 +143,8 @@ export default function Careers() {
         </ol>
         <p className="mt-5 text-base font-bold leading-relaxed text-ink">{t('careers.payCaution')}</p>
       </section>
+
+      <PartnerCTA id="careers-partner" />
 
       <section aria-labelledby="next-heading" className="space-y-4">
         <h2 id="next-heading" className="text-2xl font-extrabold text-ink">{t('careers.nextHeading')}</h2>

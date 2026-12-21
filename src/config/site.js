@@ -10,6 +10,11 @@ export const site = {
   name: 'Amanat',
   nameDevanagari: 'अमानत',
   tagline: 'Money, in your hands',
+  // Where NGOs, employers and signers write to from the "Work with us" box.
+  // Leave either empty to hide its button.
+  partnerEmail: 'college.jaivardhangupta@gmail.com',
+  // WhatsApp number with country code, digits only.
+  partnerWhatsApp: '919321003117',
 }
 
 export const currency = {
