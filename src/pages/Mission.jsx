@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, BriefcaseBusiness, ExternalLink, Eye, Handshake, MapPin, Trophy, Users } from 'lucide-react'
+import PartnerCTA from '@/components/PartnerCTA.jsx'
 import usePageTitle from '@/hooks/usePageTitle.js'
 import { useT } from '@/i18n/LanguageProvider.jsx'
 
@@ -102,6 +103,8 @@ export default function Mission() {
           </div>
         </article>
       </section>
+
+      <PartnerCTA id="mission-partner" />
 
       <section aria-labelledby="mission-timeline" className="space-y-6">
         <h2 id="mission-timeline" className="text-3xl font-extrabold">{t('mission.timeline')}</h2>

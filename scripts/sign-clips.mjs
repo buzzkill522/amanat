@@ -21,6 +21,8 @@ const CLIP_DIR = join(root, 'public', 'sign')
 const DICTIONARY = join(root, 'content', 'dictionary.json')
 const MANIFEST = join(root, 'content', 'sign-clips.json')
 const SOURCES = join(root, 'content', 'sign-sources.json')
+const LESSON_DIR = join(CLIP_DIR, 'lessons')
+const MODULE_DIR = join(root, 'content', 'modules')
 
 // Ordered by preference: if both exist for one term, the first wins.
 const EXTENSIONS = ['.mp4', '.webm', '.mov']
@@ -98,11 +100,52 @@ if (orphans.length) {
   console.log('')
 }
 
+// --- Lesson interpreter clips ----------------------------------------------
+// One signer video per lesson level, named <module id>.<level id>.mp4, e.g.
+// public/sign/lessons/what-is-money.level-1.mp4. It plays in the ISL panel
+// beside the lesson video, in step with it.
+if (!existsSync(LESSON_DIR)) mkdirSync(LESSON_DIR, { recursive: true })
+const lessonSlots = []
+for (const file of readdirSync(MODULE_DIR).filter((f) => f.endsWith('.json'))) {
+  const m = JSON.parse(readFileSync(join(MODULE_DIR, file), 'utf8'))
+  for (const levelId of Object.keys(m.levels || {})) {
+    if (m.levels[levelId]?.video) lessonSlots.push({ key: `${m.id}.${levelId}`, title: m.title, levelId })
+  }
+}
+const lessonFiles = readdirSync(LESSON_DIR).filter((f) => EXTENSIONS.includes(extname(f).toLowerCase()))
+const lessons = {}
+for (const { key } of lessonSlots) {
+  for (const ext of EXTENSIONS) {
+    const match = lessonFiles.find((f) => f.toLowerCase() === `${key}${ext}`)
+    if (match) {
+      lessons[key] = match
+      break
+    }
+  }
+}
+const lessonKeys = new Set(lessonSlots.map((l) => l.key))
+const lessonOrphans = lessonFiles.filter((f) => !lessonKeys.has(basename(f, extname(f)).toLowerCase()))
+console.log(`ISL lesson clips: ${Object.keys(lessons).length} of ${lessonSlots.length} recorded`)
+if (!showLinks) {
+  const todo = lessonSlots.filter((l) => !lessons[l.key])
+  if (todo.length) {
+    console.log('Still to add (save in public/sign/lessons/ as <name>.mp4):')
+    for (const l of todo) console.log(`  ${l.key.padEnd(36)} ${l.title}, ${l.levelId}`)
+  }
+}
+if (lessonOrphans.length) {
+  console.log('\nFiles in public/sign/lessons/ that match no lesson (check the name):')
+  for (const f of lessonOrphans) console.log(`  ${f}`)
+}
+console.log('')
+
 if (!checkOnly && !showLinks) {
   const payload = {
     // Written by scripts/sign-clips.mjs. Do not edit by hand.
     dir: '/sign',
     clips,
+    lessonDir: '/sign/lessons',
+    lessons,
   }
   writeFileSync(MANIFEST, `${JSON.stringify(payload, null, 2)}\n`)
   console.log(`Wrote ${MANIFEST.replace(root, '.')}\n`)

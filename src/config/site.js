@@ -10,6 +10,9 @@ export const site = {
   name: 'Amanat',
   nameDevanagari: 'अमानत',
   tagline: 'Money, in your hands',
+  // Where NGOs, employers and signers write to from the "Work with us" box.
+  // Leave empty to hide the email button.
+  partnerEmail: '',
 }
 
 export const currency = {

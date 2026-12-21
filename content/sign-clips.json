@@ -1,4 +1,6 @@
 {
   "dir": "/sign",
-  "clips": {}
+  "clips": {},
+  "lessonDir": "/sign/lessons",
+  "lessons": {}
 }

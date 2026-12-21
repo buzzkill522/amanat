@@ -58,6 +58,46 @@ export default function VideoPlayer({
 
   const tracks = video.captions || []
   const interpreterSrc = video.signInterpreter?.src || null
+  const signRef = useRef(null)
+
+  // --- Keep the signer in step with the lesson video -------------------------
+  // The interpreter clip is a second <video>, recorded against the same
+  // timeline. It follows play, pause, seeking and speed from the main video,
+  // and is nudged back if it drifts, so a child never sees the signer a
+  // sentence ahead of the captions.
+  useEffect(() => {
+    const main = videoRef.current
+    const sign = signRef.current
+    if (!main || !sign) return undefined
+    const align = () => {
+      if (Math.abs(sign.currentTime - main.currentTime) > 0.3) sign.currentTime = main.currentTime
+    }
+    const onPlay = () => {
+      align()
+      sign.play().catch(() => {})
+    }
+    const onPause = () => sign.pause()
+    const onRate = () => {
+      sign.playbackRate = main.playbackRate
+    }
+    main.addEventListener('play', onPlay)
+    main.addEventListener('pause', onPause)
+    main.addEventListener('ended', onPause)
+    main.addEventListener('seeked', align)
+    main.addEventListener('timeupdate', align)
+    main.addEventListener('ratechange', onRate)
+    onRate()
+    align()
+    if (!main.paused) sign.play().catch(() => {})
+    return () => {
+      main.removeEventListener('play', onPlay)
+      main.removeEventListener('pause', onPause)
+      main.removeEventListener('ended', onPause)
+      main.removeEventListener('seeked', align)
+      main.removeEventListener('timeupdate', align)
+      main.removeEventListener('ratechange', onRate)
+    }
+  }, [interpreterSrc, showSign])
 
   // --- Caption tracks -------------------------------------------------------
   // React renders <track> elements, but their on/off state lives on the DOM
@@ -175,6 +215,7 @@ export default function VideoPlayer({
           >
             {interpreterSrc ? (
               <video
+                ref={signRef}
                 className="aspect-square w-full bg-stage object-cover"
                 src={interpreterSrc}
                 muted
