@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, Handshake, Mail, School, Video } from 'lucide-react'
+import { BriefcaseBusiness, Handshake, Mail, MessageCircle, School, Video } from 'lucide-react'
 import { site } from '@/config/site.js'
 import { useT } from '@/i18n/LanguageProvider.jsx'
 
@@ -14,7 +14,8 @@ const AUDIENCES = [
  * the site from an outreach email. Shown on the Careers and Mission pages.
  *
  * The button opens the visitor's own email app; nothing is sent from the site.
- * It appears only once `site.partnerEmail` is set in src/config/site.js.
+ * The email and WhatsApp buttons appear only when `site.partnerEmail` and
+ * `site.partnerWhatsApp` are set in src/config/site.js.
  */
 export default function PartnerCTA({ id = 'partner-cta' }) {
   const t = useT()
@@ -22,6 +23,9 @@ export default function PartnerCTA({ id = 'partner-cta' }) {
   const href = email
     ? `mailto:${email}?subject=${encodeURIComponent(t('partner.subject'))}`
     : null
+  const wa = site.partnerWhatsApp
+  const waHref = wa ? `https://wa.me/${wa}?text=${encodeURIComponent(t('partner.subject'))}` : null
+  const waLabel = wa ? `+${wa.slice(0, 2)} ${wa.slice(2, 7)} ${wa.slice(7)}` : ''
 
   return (
     <section aria-labelledby={id} className="rounded-3xl border-2 border-gold-500 bg-gold-100 p-6 sm:p-10">
@@ -44,14 +48,27 @@ export default function PartnerCTA({ id = 'partner-cta' }) {
         ))}
       </ul>
 
-      {href && (
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <a href={href} className="btn-primary gap-2">
-            <Mail className="h-5 w-5" aria-hidden="true" />
-            {t('partner.cta')}
-          </a>
-          <p className="text-base font-bold text-ink">{email}</p>
+      {(href || waHref) && (
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          {href && (
+            <a href={href} className="btn-primary gap-2">
+              <Mail className="h-5 w-5" aria-hidden="true" />
+              {t('partner.cta')}
+            </a>
+          )}
+          {waHref && (
+            <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn-secondary gap-2">
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              {t('partner.whatsapp')}
+              <span className="sr-only">{t('careers.newTab')}</span>
+            </a>
+          )}
         </div>
+      )}
+      {(email || wa) && (
+        <p className="mt-4 text-base font-bold text-ink">
+          {[email, wa && `WhatsApp ${waLabel}`].filter(Boolean).join(' · ')}
+        </p>
       )}
     </section>
   )
