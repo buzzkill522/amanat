@@ -115,3 +115,24 @@ export const LEGACY_TIER_IDS = {
   '10-12': 'level-2',
   '13-15': 'level-3',
 }
+
+// ---------------------------------------------------------------------------
+// The welcome video that pops up when someone opens the site.
+//
+// Put the finished video at public/intro/intro.mp4 and it starts appearing -
+// nothing else to change. Until that file exists the popup stays hidden, so
+// the site never greets anyone with a broken player.
+//
+// Optional extras, all in public/intro/ too:
+//   - poster: a still picture shown before play, e.g. '/intro/intro.jpg'
+//   - captions: add { src: '/intro/intro-en.vtt', label: 'English',
+//     srclang: 'en', default: true } - one entry per caption file
+//   - signInterpreter.src: a separate ISL interpreter clip, if the interpreter
+//     is not already filmed into the main video
+// ---------------------------------------------------------------------------
+export const introVideo = {
+  src: '/intro/intro.mp4',
+  poster: null,
+  captions: [],
+  signInterpreter: { src: null, language: 'isl' },
+}

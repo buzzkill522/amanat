@@ -40,6 +40,10 @@ export default function VideoPlayer({
   onPlaybackRateChange,
   onTimeUpdate,
   seekRequest,
+  // false hides the interpreter panel and its buttons entirely - for a video
+  // with the interpreter filmed into the picture, where a "coming soon" box
+  // would only cover part of them.
+  signPanel = true,
 }) {
   const { lang, t } = useLanguage()
   const videoRef = useRef(null)
@@ -48,7 +52,8 @@ export default function VideoPlayer({
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [activeTrack, setActiveTrack] = useState(0)
-  const [showSign, setShowSign] = useState(true)
+  const [signToggle, setShowSign] = useState(true)
+  const showSign = signPanel && signToggle
   const [signLarge, setSignLarge] = useState(false)
   const [error, setError] = useState(null)
 
@@ -334,6 +339,7 @@ export default function VideoPlayer({
             </select>
           </div>
 
+          {signPanel && (
           <button
             type="button"
             onClick={() => setShowSign((v) => !v)}
@@ -347,6 +353,7 @@ export default function VideoPlayer({
             <Hand className="h-6 w-6" aria-hidden="true" />
             {t(showSign ? 'video.signPanelOn' : 'video.signPanelOff', { signShort: signShort(lang) })}
           </button>
+          )}
 
           {showSign && (
             <button type="button" onClick={() => setSignLarge((v) => !v)} className="btn-secondary">
