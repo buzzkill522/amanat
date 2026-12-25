@@ -19,6 +19,9 @@ dist-ssr
 # are tracked so the folder and the wiring survive.
 public/sign/*
 !public/sign/.gitkeep
+public/sign/lessons/*
+!public/sign/lessons/
+!public/sign/lessons/README.md
 
 # Local Netlify folder
 .netlify

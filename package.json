@@ -6,6 +6,7 @@
   "description": "Financial literacy lessons for Deaf and Hard-of-Hearing children, sorted by difficulty.",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/sign-clips.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",

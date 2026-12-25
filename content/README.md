@@ -25,7 +25,8 @@ Each lesson has three versions, one per age group: `"7-9"`, `"10-12"`, `"13-15"`
       { "src": "/captions/placeholder-en.vtt", "label": "English", "srclang": "en", "default": true }
     ],
     "signInterpreter": {
-      "src": null,        // <- URL of the small ISL interpreter video, when you have it
+      "src": null,        // <- leave null and drop the clip in public/sign/lessons/ (see its README),
+                          //    or put a URL here for a clip hosted elsewhere
       "language": "isl"
     }
   },

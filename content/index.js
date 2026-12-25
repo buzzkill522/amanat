@@ -141,6 +141,26 @@ function localizeLevelBlock(block, lang) {
   }
 }
 
+/**
+ * Fill in a lesson's ISL interpreter clip from public/sign/lessons/.
+ *
+ * Drop <module id>.<level id>.mp4 into that folder and run `npm run sign:sync`
+ * (the build runs it too). An explicit `signInterpreter.src` in the lesson JSON
+ * still wins, for a clip hosted elsewhere.
+ */
+function withLessonSign(block, moduleId, levelId) {
+  if (!block?.video || block.video.signInterpreter?.src) return block
+  const file = signClipManifest.lessons?.[`${moduleId}.${levelId}`]
+  if (!file) return block
+  return {
+    ...block,
+    video: {
+      ...block.video,
+      signInterpreter: { ...block.video.signInterpreter, src: `${signClipManifest.lessonDir}/${file}` },
+    },
+  }
+}
+
 /** A module's own title/shortTitle (used outside any one level - the home
  * page grid, the teacher's coverage table), localized the same way. */
 export function moduleMeta(m, lang) {
@@ -223,7 +243,7 @@ export function getModulesForLevel(levelId, lang = 'en') {
         translated: hasTranslation(m, levelId),
         // Figures last, so a Hindi retelling gets the same substitution the
         // English one does rather than shipping a raw {figure.x} token.
-        ...applyFigures(localizeLevelBlock(m.levels[levelId], lang)),
+        ...withLessonSign(applyFigures(localizeLevelBlock(m.levels[levelId], lang)), m.id, levelId),
       }
     })
 }
