@@ -117,11 +117,12 @@ export const LEGACY_TIER_IDS = {
 }
 
 // ---------------------------------------------------------------------------
-// The welcome video that pops up when someone opens the site.
+// The welcome video, opened in a popup by tapping the signer card on the home
+// page cover.
 //
-// Put the finished video at public/intro/intro.mp4 and it starts appearing -
-// nothing else to change. Until that file exists the popup stays hidden, so
-// the site never greets anyone with a broken player.
+// Put the finished video at public/intro/intro.mp4 and it plays there -
+// nothing else to change. Until that file exists the popup says the video is
+// coming soon, rather than showing a player that can only fail.
 //
 // Optional extras, all in public/intro/ too:
 //   - poster: a still picture shown before play, e.g. '/intro/intro.jpg'

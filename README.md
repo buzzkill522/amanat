@@ -91,14 +91,13 @@ it to the interpreter recording the lessons.
 
 ## The welcome video
 
-A welcome video pops up the moment someone opens the site, on whichever page
-they land. Save the finished video as **`public/intro/intro.mp4`** and it
-starts appearing - until that file exists, the popup stays hidden.
+Tapping the signer card on the home page cover opens the welcome video in a
+popup. Save the finished video as **`public/intro/intro.mp4`** and it plays
+there - until that file exists, the popup says the video is coming soon.
 
-It shows once per visit, and never again on that device once the visitor ticks
-"Don't show this again". The popup opens by itself, but the video waits for the
-Play button, like every video on the site. A poster, captions or a separate
-interpreter clip can be added in `introVideo` in `src/config/site.js`.
+The video waits for the Play button, like every video on the site. A poster,
+captions or a separate interpreter clip can be added in `introVideo` in
+`src/config/site.js`.
 
 ## The ISL dictionary clips
 

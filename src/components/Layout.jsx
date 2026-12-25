@@ -9,7 +9,6 @@ import Logomark from '@/components/icons/Logomark.jsx'
 import { useT } from '@/i18n/LanguageProvider.jsx'
 import { OfflineNotice } from '@/components/OfflineTools.jsx'
 import ErrorBoundary from '@/components/ErrorBoundary.jsx'
-import IntroVideoPopup from '@/components/IntroVideoPopup.jsx'
 
 // Runs after a lazy route renders, when its section headings exist.
 function PageContent() {
@@ -211,7 +210,6 @@ export default function Layout() {
       </header>
 
       <OfflineNotice />
-      <IntroVideoPopup />
       {storageBlocked && (
         <p role="alert" className="bg-sun-100 px-4 py-3 text-center text-sm font-bold text-sun-600">
           {t('storage.blocked')}
