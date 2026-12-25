@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, BriefcaseBusiness, Hand, Subtitles, Trophy } from 'lucide-react'
 import CoverHero from '@/components/CoverHero.jsx'
+import VideoPlayer from '@/components/VideoPlayer.jsx'
 import Reveal from '@/components/Reveal.jsx'
 import ConceptIcon from '@/components/icons/ConceptIcon.jsx'
 import usePageTitle from '@/hooks/usePageTitle.js'
 import { useProgress } from '@/hooks/useProgress.jsx'
 import { useLanguage } from '@/i18n/LanguageProvider.jsx'
 import { getLevel, levels, signLabel } from '@/config/site.js'
-import { modules, moduleMeta } from '@content/index.js'
+import { getModule, modules, moduleMeta } from '@content/index.js'
 
 /**
  * The home page.
@@ -73,7 +74,7 @@ function SectionHead({ eyebrow, heading, lead, id, tone = 'text-clay-600', align
 export default function Home() {
   usePageTitle(null)
   const { t, lang, isHindi } = useLanguage()
-  const { resumePoint } = useProgress()
+  const { resumePoint, settings, setSetting } = useProgress()
 
   // null on a first visit, which is the whole point - a resume card with
   // nothing to resume is worse than no card.
@@ -81,6 +82,10 @@ export default function Home() {
   const resumeLevel = resume ? getLevel(resume.levelId) : null
 
   const featured = modules[0]
+  // The introduction video is the first lesson's Level 1 video, so it plays
+  // the real lesson (and picks up its interpreter clip and captions) rather
+  // than a separate trailer that would need recording and captioning twice.
+  const intro = getModule('level-1', featured.id, lang)
   const stats = [
     { value: String(modules.length), label: t('home.stat.lessons') },
     { value: String(levels.length), label: t('home.stat.levels') },
@@ -202,10 +207,43 @@ export default function Home() {
         </section>
       )}
 
+      {/* ------------------------------------------------------- intro video */}
+      {/* The first thing after the cover: the opening video, playable right
+          here, with the same captions, interpreter panel and controls as in a
+          lesson. Never autoplays - see VideoPlayer.jsx. */}
+      {intro?.video && (
+        <section aria-labelledby="intro-heading">
+          <Reveal>
+            <SectionHead
+              id="intro-heading"
+              eyebrow={t('home.intro.eyebrow')}
+              heading={t('home.intro.heading')}
+              lead={t('home.intro.lead')}
+            />
+            <div className="mx-auto mt-10 max-w-4xl">
+              <VideoPlayer
+                video={intro.video}
+                title={intro.title}
+                captionsOn={settings.captionsOn}
+                onCaptionsChange={(v) => setSetting('captionsOn', v)}
+                playbackRate={settings.playbackRate}
+                onPlaybackRateChange={(v) => setSetting('playbackRate', v)}
+              />
+            </div>
+            <p className="mt-6 text-center">
+              <Link to={`/path/level-1/lesson/${featured.id}`} className="btn-secondary">
+                {t('home.intro.cta')}
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Link>
+            </p>
+          </Reveal>
+        </section>
+      )}
+
       {/* ------------------------------------------------------------ numbers */}
       {/* Four facts, no container. A single hairline underneath is enough to
           close the band off. */}
-      <section aria-label={t('home.topics.eyebrow')} className="-mt-10 sm:-mt-14">
+      <section aria-label={t('home.topics.eyebrow')} className={intro?.video ? undefined : '-mt-10 sm:-mt-14'}>
         <Reveal>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-brand-100 pb-12 sm:grid-cols-4">
             {stats.map((s) => (

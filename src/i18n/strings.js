@@ -141,6 +141,12 @@ const en = {
   'home.resume.done.text': 'Every lesson here is complete. Try a harder level, or go over any lesson again.',
   'home.resume.done.cta': 'See these lessons again',
 
+  // ------------------------------------------------------------ intro video
+  'home.intro.eyebrow': 'Watch first',
+  'home.intro.heading': 'What is money, and why does it work?',
+  'home.intro.lead': 'A short first video, with captions and a sign language interpreter. Press play when you are ready.',
+  'home.intro.cta': 'Go to the first lesson',
+
   // --------------------------------------------------------- featured lesson
   'home.featured.eyebrow': 'Start here',
   'home.featured.heading': 'Lesson 1 · What is Money?',
@@ -662,6 +668,12 @@ const hi = {
   'home.resume.done.heading': 'आपने {level} पूरा कर लिया',
   'home.resume.done.text': 'यहाँ के सभी पाठ पूरे हो चुके हैं। कोई कठिन स्तर आज़माइए, या किसी भी पाठ को दोबारा देखिए।',
   'home.resume.done.cta': 'ये पाठ दोबारा देखिए',
+
+  // ------------------------------------------------------------ intro video
+  'home.intro.eyebrow': 'पहले यह देखिए',
+  'home.intro.heading': 'पैसा क्या है, और यह काम क्यों करता है?',
+  'home.intro.lead': 'एक छोटा पहला वीडियो, कैप्शन और सांकेतिक भाषा दुभाषिए के साथ। जब तैयार हों, तब चलाइए।',
+  'home.intro.cta': 'पहले पाठ पर जाइए',
 
   // --------------------------------------------------------- featured lesson
   'home.featured.eyebrow': 'यहाँ से शुरू करें',
