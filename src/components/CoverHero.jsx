@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BriefcaseBusiness, Check, EarOff, Hand, Subtitles } from 'lucide-react'
+import { ArrowRight, BriefcaseBusiness, Check, EarOff, Hand, Play, Subtitles } from 'lucide-react'
 import { useLanguage } from '@/i18n/LanguageProvider.jsx'
 import { signLabel, signShort } from '@/config/site.js'
 import { getModule, modules } from '@content/index.js'
 import ConceptIcon from '@/components/icons/ConceptIcon.jsx'
+import IntroVideoPopup from '@/components/IntroVideoPopup.jsx'
 
 /**
  * The cover of the site: the first screen a child sees.
@@ -19,10 +21,13 @@ import ConceptIcon from '@/components/icons/ConceptIcon.jsx'
  * A hardcoded English sample would have gone stale the first time the lesson
  * was edited, and would have sat in English on a Hindi page.
  *
- * It is `aria-hidden` all the same. A screen-reader user gets the heading, the
+ * The quiz card is `aria-hidden` all the same. A screen-reader user gets the heading, the
  * lead and the two links; a decorative rehearsal of a quiz they are about to
  * meet for real would be noise, and its "Right" tag is not a state they can
  * act on. The promises stay in the text, where they are read.
+ *
+ * The signer frame is the exception: it is a real button, and opens the
+ * welcome video (IntroVideoPopup) - so it is labelled, not hidden.
  *
  * Two rules shaped the rest:
  *
@@ -58,6 +63,7 @@ function SignerFrame({ className = '' }) {
 
 export default function CoverHero({ resume }) {
   const { t, lang } = useLanguage()
+  const [introOpen, setIntroOpen] = useState(false)
   const signVars = { sign: signLabel(lang), signShort: signShort(lang) }
 
   // The first question of the first lesson, in the reader's language.
@@ -174,24 +180,38 @@ export default function CoverHero({ resume }) {
             padded to clear it: at 800px the tile was sitting on top of the
             question text, which is the one thing in here that has to be
             readable. */}
-        <div className="relative animate-riseIn pt-24 [animation-delay:420ms] sm:pt-28" aria-hidden="true">
-          <div className="absolute left-0 top-0 z-10 w-44 -rotate-3 overflow-hidden rounded-2xl border-2 border-surface bg-stage-deep shadow-lift sm:w-52">
-            <div className="relative">
+        <div className="relative animate-riseIn pt-24 [animation-delay:420ms] sm:pt-28">
+          {/* The one live control in this picture: tapping the signer opens the
+              welcome video. A play badge says so without needing the label. */}
+          <button
+            type="button"
+            onClick={() => setIntroOpen(true)}
+            aria-label={t('intro.open')}
+            aria-haspopup="dialog"
+            className="group absolute left-0 top-0 z-10 block w-44 -rotate-3 cursor-pointer overflow-hidden rounded-2xl border-2 border-surface bg-stage-deep text-left shadow-lift transition duration-300 hover:rotate-0 hover:scale-105 focus-visible:rotate-0 sm:w-52"
+          >
+            <span className="relative block">
               <SignerFrame className="block h-auto w-full" />
               <span className="absolute left-2 top-2 rounded-md bg-white px-2 py-0.5 text-xs font-extrabold text-[#161616]">
                 {signShort(lang)}
               </span>
-            </div>
+              <span
+                aria-hidden="true"
+                className="absolute bottom-2 right-2 grid h-10 w-10 place-items-center rounded-full bg-gold-500 text-[#161616] shadow-lift transition-transform duration-300 group-hover:scale-110"
+              >
+                <Play className="h-5 w-5 translate-x-px fill-current" />
+              </span>
+            </span>
             {/* Under the picture, never over it: in sign language the face
                 carries grammar, so a caption must not cover the signer. */}
-            <p className="bg-black px-2 py-1.5 text-center text-xs/snug text-white">{caption}</p>
-          </div>
+            <span aria-hidden="true" className="block bg-black px-2 py-1.5 text-center text-xs/snug text-white">{caption}</span>
+          </button>
 
-          <span className="absolute -right-2 top-2 z-10 grid h-16 w-16 place-items-center rounded-full bg-gold-500 text-2xl font-extrabold text-[#161616] shadow-lift">
+          <span aria-hidden="true" className="absolute -right-2 top-2 z-10 grid h-16 w-16 place-items-center rounded-full bg-gold-500 text-2xl font-extrabold text-[#161616] shadow-lift">
             ₹
           </span>
 
-          <div className="card flex flex-col gap-4 p-5 pt-10 sm:p-6 sm:pt-12">
+          <div aria-hidden="true" className="card flex flex-col gap-4 p-5 pt-10 sm:p-6 sm:pt-12">
             <div className="flex items-center gap-3 text-xs font-extrabold text-muted">
               <span className="h-3 flex-1 overflow-hidden rounded-full bg-brand-100">
                 <span className="block h-full w-1/3 rounded-full bg-clay-500" />
@@ -232,6 +252,7 @@ export default function CoverHero({ resume }) {
           </div>
         </div>
       </div>
+      <IntroVideoPopup open={introOpen} onClose={() => setIntroOpen(false)} />
     </section>
   )
 }

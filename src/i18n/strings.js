@@ -283,6 +283,12 @@ const en = {
 
   // ----------------------------------------------------------- video player
   'video.watchLabel': 'Video: {title}',
+  'intro.heading': 'Welcome to {name}',
+  'intro.lead': 'A short welcome video, with captions and a sign language interpreter.',
+  'intro.close': 'Close',
+  'intro.open': 'Play the welcome video',
+  'intro.soon': 'The welcome video is coming soon',
+  'intro.soonText': 'It is being recorded with a sign language interpreter. Come back and tap here again soon.',
   'video.playError': 'This video could not be played. Please tell your teacher.',
   'video.notAvailable': 'This video is not available yet.',
   'video.unsupported': 'Your browser cannot show this video. Please tell your teacher.',
@@ -852,6 +858,12 @@ const hi = {
   // ----------------------------------------------------------- video player
   // NEW 6 Aug 2026 - drafted, not yet checked by a fluent Hindi speaker.
   'video.watchLabel': 'वीडियो: {title}',
+  'intro.heading': '{name} में आपका स्वागत है',
+  'intro.lead': 'एक छोटा स्वागत वीडियो, कैप्शन और सांकेतिक भाषा दुभाषिए के साथ।',
+  'intro.close': 'बंद करें',
+  'intro.open': 'स्वागत वीडियो चलाइए',
+  'intro.soon': 'स्वागत वीडियो जल्द आ रहा है',
+  'intro.soonText': 'इसे सांकेतिक भाषा दुभाषिए के साथ रिकॉर्ड किया जा रहा है। जल्द ही यहाँ फिर से टैप कीजिए।',
   'video.playError': 'यह वीडियो नहीं चल पाया। कृपया अपने शिक्षक को बताएँ।',
   'video.notAvailable': 'यह वीडियो अभी उपलब्ध नहीं है।',
   'video.unsupported': 'आपका ब्राउज़र यह वीडियो नहीं दिखा सकता। कृपया अपने शिक्षक को बताएँ।',
